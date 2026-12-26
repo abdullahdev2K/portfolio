@@ -1,43 +1,97 @@
-'use client';
+import Image from 'next/image';
+import { Bento, SectionTitle } from '@/components/Bento';
+import { Tile } from '@/components/Tile';
+import { projects, site } from '@/lib/site';
+import type { Project } from '@/types';
+import { cn } from '@/lib/utils';
 
-import { motion } from 'framer-motion';
-import { Hammer } from 'lucide-react';
-import { SectionTitle } from '@/components/ui/SectionTitle';
+const linkClass = 'text-primary underline underline-offset-4 hover:text-foreground';
+
+function ProjectTile({ project, large }: { project: Project; large: boolean }) {
+  return (
+    <Tile
+      as="article"
+      glow
+      className={cn(
+        'col-span-2 flex p-[18px]',
+        large ? 'flex-col gap-x-9 gap-y-5 lg:col-span-4 lg:flex-row' : 'flex-col gap-5',
+      )}
+    >
+      <div
+        className={cn(
+          'relative overflow-hidden rounded-xl bg-raised',
+          large ? 'h-[clamp(240px,34vw,480px)] lg:flex-[1.6]' : 'h-[clamp(220px,24vw,320px)]',
+        )}
+      >
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes={large ? '(min-width: 1024px) 780px, 100vw' : '(min-width: 1024px) 620px, 100vw'}
+          className="object-cover object-top"
+        />
+      </div>
+      <div className={cn('px-2.5 pb-1', large && 'flex flex-col justify-end lg:flex-1 lg:pb-2')}>
+        <h3
+          className={cn(
+            'mb-3 font-extrabold',
+            large
+              ? 'text-[clamp(32px,3.1vw,44px)] leading-[1.02] tracking-[-0.035em]'
+              : 'text-[28px] leading-[1.1] tracking-[-0.025em]',
+          )}
+        >
+          {project.title}
+        </h3>
+        <p className="mb-3 text-muted">{project.description}</p>
+        <p className="mb-2 font-bold">{project.tags.join(', ')}</p>
+        <div className="flex gap-6 leading-[44px] font-bold">
+          {project.liveLink && (
+            <a href={project.liveLink} className={linkClass}>
+              Live site
+            </a>
+          )}
+          {project.githubLink && (
+            <a href={project.githubLink} className={linkClass}>
+              Code
+            </a>
+          )}
+        </div>
+      </div>
+    </Tile>
+  );
+}
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 bg-surface/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle title="Featured Projects" subtitle="Some of my recent work" />
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5 }}
-          className="max-w-2xl mx-auto mt-12"
-        >
-          <div className="bg-surface border border-border rounded-3xl p-12 md:p-16 text-center shadow-sm">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/10 text-primary mb-6">
-              <Hammer size={36} />
-            </div>
-            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Projects coming soon
+    <section id="work" className="pt-[clamp(72px,8vw,120px)]">
+      <SectionTitle>Things I&rsquo;ve built</SectionTitle>
+      <Bento>
+        {projects.map((project, i) => (
+          <ProjectTile key={project.title} project={project} large={i === 0} />
+        ))}
+        {projects.length === 0 && (
+          <Tile
+            glow
+            className="col-span-2 flex min-h-[340px] flex-col justify-end p-[clamp(28px,3vw,40px)] lg:col-span-4"
+          >
+            <h3 className="mb-4 max-w-[760px] text-balance text-[clamp(32px,4.2vw,58px)] leading-none font-extrabold tracking-[-0.04em]">
+              Project write-ups are on their way
             </h3>
-            <p className="text-foreground/70 max-w-md mx-auto leading-relaxed">
-              I&apos;m putting together a curated showcase of recent work. In the meantime,
-              feel free to explore my GitHub or reach out directly to discuss a collaboration.
+            <p className="mb-4 max-w-[560px] text-muted">
+              I&rsquo;m putting together a few that show what I built and why. Until then, ask me
+              about my work or look around my GitHub.
             </p>
-            <div className="mt-8 inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-primary">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-              </span>
-              Showcase in progress
+            <div className="flex gap-6 leading-[44px] font-bold">
+              <a href="#contact" className={linkClass}>
+                Ask me
+              </a>
+              <a href={site.github} className={linkClass}>
+                GitHub
+              </a>
             </div>
-          </div>
-        </motion.div>
-      </div>
+          </Tile>
+        )}
+      </Bento>
     </section>
   );
 }

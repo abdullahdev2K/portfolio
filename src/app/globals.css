@@ -1,42 +1,58 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --background: #fafaf9;
-  --foreground: #0a0a0a;
-  --surface: #f4f4f3;
-  --border: #e5e5e3;
-  --muted: #6b7280;
-  --primary: #ffb400;
-  --primary-foreground: #111111;
+  color-scheme: dark;
 }
 
-.dark {
-  --background: #111111;
-  --foreground: #ffffff;
-  --surface: #2b2a2a;
-  --border: #333333;
-  --muted: #9ca3af;
-  --primary: #ffb400;
-  --primary-foreground: #111111;
+@theme {
+  --color-background: #141210;
+  --color-surface: #221f1b;
+  --color-raised: #35302a;
+  --color-line: #857a6c;
+  --color-foreground: #f6f1ea;
+  --color-muted: #d3c9bc;
+  --color-primary: #ffb400;
+  --color-ink: #1b1508;
+  --color-ink-muted: #5b5040;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
-  --color-muted: var(--muted);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+  --font-sans: var(--font-red-hat), Arial, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.on-light :focus-visible,
+.on-light:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* Bento tiles: Tile.tsx sets --mx/--my and the transform from the cursor. */
+.tile {
+  transition: transform 0.18s ease-out;
+}
+
+.tile-glow {
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, -400%),
+    #5c4312,
+    var(--color-surface) 72%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tile {
+    transition: none;
+  }
 }

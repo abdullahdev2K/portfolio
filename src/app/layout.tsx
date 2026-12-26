@@ -1,28 +1,22 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import type { Metadata } from 'next';
+import { Red_Hat_Display } from 'next/font/google';
+import './globals.css';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const redHat = Red_Hat_Display({
+  variable: '--font-red-hat',
+  subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: "Abdullah Irfan — Full Stack Engineer",
+  title: 'Abdullah Irfan — Full Stack Engineer',
   description:
-    "Full-stack engineer based in Lahore, Pakistan, building modern web applications with React, Next.js, and Node.js. Focused on clean interfaces and scalable backend services.",
+    'Full-stack engineer based in Lahore, Pakistan, building modern web applications with React, Next.js, and Node.js. Focused on clean interfaces and scalable backend services.',
   icons: {
-    icon: "/favicon.jpeg",
-    shortcut: "/favicon.jpeg",
-    apple: "/favicon.jpeg",
+    icon: '/favicon.jpeg',
+    shortcut: '/favicon.jpeg',
+    apple: '/favicon.jpeg',
   },
 };
 
@@ -32,22 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col pt-20 bg-background text-foreground">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+    <html lang="en" className={`${redHat.variable} antialiased`}>
+      <body className="overflow-x-hidden bg-background px-4 font-sans text-lg leading-normal text-foreground sm:px-8 lg:px-14">
+        <div className="mx-auto max-w-[1320px]">
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main>{children}</main>
           <Footer />
-        </ThemeProvider>
+        </div>
       </body>
     </html>
   );
