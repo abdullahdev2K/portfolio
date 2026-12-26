@@ -19,8 +19,8 @@ function ProjectTile({ project, large }: { project: Project; large: boolean }) {
     >
       <div
         className={cn(
-          'relative overflow-hidden rounded-xl bg-raised',
-          large ? 'h-[clamp(240px,34vw,480px)] lg:flex-[1.6]' : 'h-[clamp(220px,24vw,320px)]',
+          'relative aspect-[16/10] overflow-hidden rounded-xl bg-raised lg:aspect-auto',
+          large ? 'lg:h-[clamp(240px,34vw,480px)] lg:flex-[1.6]' : 'lg:h-[clamp(220px,24vw,320px)]',
         )}
       >
         <Image
